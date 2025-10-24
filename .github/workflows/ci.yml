@@ -1,0 +1,25 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install and test project1
+        working-directory: ./projects/project1-express-api
+        run: |
+          npm install
+      - name: Install project2
+        working-directory: ./projects/project2-socketio-chat
+        run: |
+          npm install
+      - name: Install project3
+        working-directory: ./projects/project3-serverless-example
+        run: |
+          npm install

@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Node.js Portfolio</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin:40px; }
+      .card { border:1px solid #ddd; padding:16px; margin:12px 0; border-radius:8px; }
+      a.button { display:inline-block; margin-right:8px; text-decoration:none; background:#0070f3; color:white; padding:8px 12px; border-radius:6px; }
+    </style>
+  </head>
+  <body>
+    <h1>Node.js Portfolio</h1>
+    <p>This portfolio includes three demo projects built with Node.js. Deploy them individually or run locally.</p>
+    <% projects.forEach(p => { %>
+      <div class="card">
+        <h3><%= p.name %></h3>
+        <p>Repo folder: <code><%= p.repo %></code></p>
+        <p>
+          <a class="button" href="#" onclick="alert('Deploy the project folder to Render or Railway and paste the live link here.')">Add live link</a>
+          <a class="button" href="#" onclick="alert('Open project README in the repo root after deploying')">View README</a>
+        </p>
+      </div>
+    <% }) %>
+  </body>
+</html>
